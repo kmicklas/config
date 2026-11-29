@@ -73,7 +73,5 @@
     pkgs.wl-clipboard-rs
     pkgs.wlr-randr
     pkgs.xwayland-satellite
-    pkgs.noctalia-shell
-    pkgs.quickshell
   ];
 }
