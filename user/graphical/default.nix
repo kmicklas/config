@@ -52,6 +52,7 @@
   # TOOD: migrate to modern XDG location
   programs.firefox.configPath = ".mozilla/firefox";
 
+  home.pointerCursor.enable = true;
   home.pointerCursor.x11.enable = true;
   home.pointerCursor.name = "Vanilla-DMZ";
   home.pointerCursor.package = pkgs.vanilla-dmz;

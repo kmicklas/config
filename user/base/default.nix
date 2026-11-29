@@ -27,11 +27,13 @@
   programs.bat.enable = true;
   programs.eza.enable = true;
   programs.fd.enable = true;
-  programs.fzf.enable = true;
   programs.htop.enable = true;
   programs.jq.enable = true;
   programs.jqp.enable = true;
   programs.ripgrep.enable = true;
+
+  programs.fzf.enable = true;
+  programs.fzf.historyWidget.command = "";
 
   programs.yazi.enable = true;
   programs.yazi.shellWrapperName = "y";

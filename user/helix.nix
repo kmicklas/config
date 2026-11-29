@@ -91,6 +91,7 @@ in
       # TODO: remove this after updating the helix release
       # See https://github.com/helix-editor/helix/pull/14746
       "gotmpl"
+      "perl" # `bsearch` conflict
     ]);
   };
 
