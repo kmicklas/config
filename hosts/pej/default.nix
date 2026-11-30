@@ -6,6 +6,7 @@ let
   # `zpool iostat -w` shows a max trim latency of 268ms, with most well below
   # that, so 4 operations per second should hopefully preserve responsiveness.
   trimRate = 4 * trimMinSize;
+  cachePort = 5000;
 in {
   imports = [
     ./hardware-configuration.nix
@@ -67,10 +68,10 @@ in {
   virtualisation.libvirtd.enable = true;
   virtualisation.libvirtd.qemu.package = pkgs.qemu_kvm;
 
-  services.nix-serve.enable = true;
-  services.nix-serve.bindAddress = ""; # needed for IPv6
-  services.nix-serve.openFirewall = true;
-  services.nix-serve.secretKeyFile = "/etc/nix/cache-private-key.pem";
+  services.harmonia.cache.enable = true;
+  services.harmonia.cache.settings.bind = "[::]:${toString cachePort}";
+  services.harmonia.cache.signKeyPaths = [ "/etc/nix/cache-private-key.pem" ];
+  networking.firewall.allowedTCPPorts = [ cachePort ];
 
   services.resolved.settings.Resolve.MulticastDNS = true;
 
