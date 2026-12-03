@@ -38,6 +38,9 @@
 
   programs.delta.enable = true;
   programs.delta.enableGitIntegration = true;
+  programs.delta.options = {
+    side-by-side = 200;
+  };
 
   programs.mergiraf.enable = true;
   programs.mergiraf.enableGitIntegration = true;
