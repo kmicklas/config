@@ -43,6 +43,9 @@
   programs.niri.enable = true;
   security.pam.services.swaylock = { };
 
+  security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true;
+
   services.flatpak.enable = true;
 
   i18n.inputMethod.enable = true;

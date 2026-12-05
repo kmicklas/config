@@ -16,6 +16,8 @@
 
   programs.fuzzel.enable = true;
 
+  services.polkit-gnome.enable = true;
+
   programs.swaylock.enable = true;
   programs.swaylock.settings = {
     color = "000000";
