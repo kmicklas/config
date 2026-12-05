@@ -1,8 +1,20 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    gparted
+  environment.systemPackages = [
+    (pkgs.symlinkJoin {
+      name = "gparted-with-shell";
+      paths = [ pkgs.gparted ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        # pkexec requires SHELL to match an entry in /etc/shells.
+        rm "$out/bin/gparted" "$out/share/applications/gparted.desktop"
+        makeWrapper "${pkgs.gparted}/bin/gparted" "$out/bin/gparted" --set SHELL /bin/sh
+        substitute "${pkgs.gparted}/share/applications/gparted.desktop" \
+          "$out/share/applications/gparted.desktop" \
+          --replace-fail "Exec=${pkgs.gparted}/bin/gparted" "Exec=$out/bin/gparted"
+      '';
+    })
   ];
 
   fonts.fontDir.enable = true;
