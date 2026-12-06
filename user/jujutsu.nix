@@ -64,7 +64,7 @@
             flash({ text = "Failed to copy file path", error = true })
           end
         '';
-        key = "c";
+        key = "y";
         scope = "revisions.details";
         desc = "copy file path";
       }
