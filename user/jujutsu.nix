@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.jujutsu.enable = true;
@@ -40,6 +40,22 @@
   programs.mergiraf.enableJujutsuIntegration = true;
 
   programs.jjui.enable = true;
+  programs.jjui.package =
+    let
+      # Keep the Wayland clipboard owner alive after the tmux window closes.
+      detachedClipboard = pkgs.writeShellScriptBin "wl-copy" ''
+        exec ${pkgs.util-linux}/bin/setsid --fork --wait ${pkgs.wl-clipboard}/bin/wl-copy "$@"
+      '';
+    in
+    pkgs.symlinkJoin {
+      name = "jjui-detached-clipboard";
+      paths = [ pkgs.jjui ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram "$out/bin/jjui" \
+          --prefix PATH : ${pkgs.lib.makeBinPath [ detachedClipboard pkgs.wl-clipboard ]}
+      '';
+    };
   programs.jjui.settings = {
     preview.show_at_start = true;
     preview.file_command = [
@@ -54,14 +70,11 @@
         lua = /* lua */ ''
           local file = context.file()
           if not file then return end
-          local quote = string.char(39)
-          local quoted = quote .. file:gsub(quote, quote .. "\\" .. quote .. quote) .. quote
-          -- Keep the Wayland clipboard owner alive after the tmux window closes.
-          local status = os.execute("setsid --fork --wait wl-copy -- " .. quoted)
-          if status == 0 or status == true then
+          local ok, err = copy_to_clipboard(file)
+          if ok then
             flash("Copied: " .. file)
           else
-            flash({ text = "Failed to copy file path", error = true })
+            flash({ text = "Failed to copy file path: " .. err, error = true })
           end
         '';
         key = "y";
