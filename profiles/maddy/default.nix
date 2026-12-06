@@ -12,7 +12,7 @@
     ./emacs-init.nix
   ];
 
-  home.stateVersion = "22.05";
+  home.stateVersion = "26.11";
 
   home.sessionVariables = {
     PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";

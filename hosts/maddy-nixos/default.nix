@@ -26,5 +26,5 @@
 
   nix.nixPath = [ ("nixos-config=" + builtins.toPath ./default.nix) ];
 
-  system.stateVersion = "18.09";
+  system.stateVersion = "26.11";
 }

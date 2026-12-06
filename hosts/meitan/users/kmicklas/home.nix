@@ -11,5 +11,5 @@
 
   services.gammastep.provider = lib.mkForce "geoclue2";
 
-  home.stateVersion = "23.05";
+  home.stateVersion = "26.11";
 }

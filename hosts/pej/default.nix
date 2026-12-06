@@ -32,9 +32,6 @@ in {
   fileSystems."/home".options = [ "noatime" ];
   fileSystems."/boot".options = [ "noatime" ];
 
-  # TODO(26.11): remove this when it becomes default
-  boot.zfs.forceImportRoot = false;
-
   boot.extraModprobeConfig = ''
     options zfs zfs_trim_extent_bytes_min=${builtins.toString trimMinSize}
   '';
@@ -77,5 +74,5 @@ in {
 
   nix.nixPath = [ ("nixos-config=" + builtins.toPath ./default.nix) ];
 
-  system.stateVersion = "23.05";
+  system.stateVersion = "26.11";
 }
