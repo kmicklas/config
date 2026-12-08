@@ -16,7 +16,6 @@
     ../../../user/rust/auto-update.nix
     ../../../user/ssh.nix
     ../../../user/web
-    ../../../user/zed
   ];
 
   programs.git.settings = {
