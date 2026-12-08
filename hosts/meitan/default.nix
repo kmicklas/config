@@ -13,6 +13,8 @@
     ../pej/cache-client.nix
   ];
 
+  boot.loader.systemd-boot.configurationLimit = 3;
+
   boot.initrd.luks.devices = {
     root = {
       device = "/dev/disk/by-uuid/03f795b1-3449-44ed-992f-133c0691241d";
